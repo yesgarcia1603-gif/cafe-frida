@@ -1,0 +1,412 @@
+/* ============================================================
+   Frida Cafe — style.css (CSS3)
+   Diseño respetado de la maqueta: mismos colores, mismo orden
+   (Inicio, Menú, Contactanos, Redes sociales) y mismas fotos.
+   Solo se mejoró la tipografía para que se vea más profesional:
+   - Script: Great Vibes (“Bienvenido”)
+   - Títulos: Fraunces (Menu, Postres, Sabores, Contactanos,
+     Redes sociales)
+   - Texto, categorías y precios: Montserrat
+   Las imágenes y el video son los archivos originales,
+   sin modificar; en el sitio solo se les da tamaño y forma
+   (por ejemplo, la foto ovalada) con CSS.
+   ============================================================ */
+:root {
+  --crema: #f4f1e6;
+  --crema-2: #fffdf6;
+  --salvia: #a8b89a;
+  --salvia-oscuro: #7d9b76;
+  --verde: #4a7c59;
+  --verde-oscuro: #33543d;
+  --lima: #c5d96a;
+  --menta: #d6ece0;
+  --azul: #3d5a73;
+  --azul-oscuro: #2c4257;
+  --cafe: #2e2620;
+  --texto: #2e2620;
+  --sombra: 0 12px 30px rgba(46, 38, 32, .18);
+  --radio: 18px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--crema);
+  color: var(--texto);
+  line-height: 1.55;
+}
+
+img { max-width: 100%; display: block; }
+video { max-width: 100%; display: block; }
+a { color: inherit; }
+button { font-family: inherit; cursor: pointer; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.contenedor { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* ---------- Navegación ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 10px 20px;
+  background: rgba(44, 66, 87, .97);
+  color: var(--crema-2);
+  backdrop-filter: blur(6px);
+}
+.nav-logo {
+  display: flex; align-items: baseline; gap: 8px;
+  text-decoration: none; line-height: 1;
+}
+.nav-logo-script {
+  font-family: "Great Vibes", cursive;
+  font-size: 2rem; color: #fff;
+}
+.nav-logo-cafe {
+  font-weight: 800; letter-spacing: .28em; font-size: 1rem; color: var(--lima);
+}
+.nav-links { display: flex; gap: 22px; }
+.nav-links a {
+  color: var(--crema-2); text-decoration: none;
+  font-weight: 600; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase;
+}
+.nav-links a:hover { color: var(--lima); }
+.nav-acciones { display: flex; align-items: center; gap: 10px; }
+
+.btn {
+  display: inline-block; padding: 12px 22px;
+  border-radius: 999px; border: 0;
+  font-weight: 700; font-size: 1rem; text-decoration: none;
+  transition: transform .15s ease, background .15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-principal { background: var(--verde); color: #fff; }
+.btn-principal:hover { background: var(--verde-oscuro); }
+.btn-secundario { background: transparent; color: var(--crema-2); border: 2px solid var(--crema-2); }
+.btn-inicio { background: var(--lima); color: var(--azul-oscuro); padding: 10px 26px; }
+.btn-inicio:hover { background: #d4e88a; }
+.btn-block { width: 100%; text-align: center; }
+
+.btn-carrito {
+  background: var(--crema-2); color: var(--azul-oscuro);
+  border: 0; border-radius: 999px; padding: 9px 16px; font-weight: 700;
+}
+.carrito-count {
+  display: inline-block; min-width: 22px; padding: 1px 6px;
+  border-radius: 999px; background: var(--verde); color: #fff;
+  font-size: .85rem; text-align: center;
+}
+.btn-menu-movil {
+  display: none; background: transparent; border: 0;
+  color: #fff; font-size: 1.6rem;
+}
+
+/* ---------- Inicio: pantalla 1 de la maqueta, construida en HTML/CSS ----------
+   Sin la imagen de la maqueta: la foto de fondo es tu foto original
+   de la máquina de espresso (img/espresso.jpg), sin modificar. */
+.bienvenida { padding: 0 0 56px; background: var(--crema-2); }
+.bienvenida-hero { position: relative; min-height: 480px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.bienvenida-hero-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bienvenida-hero::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(rgba(44, 66, 87, .25), rgba(44, 66, 87, .55));
+}
+.bienvenida-hero-contenido {
+  position: relative; z-index: 1; text-align: center; color: #fff;
+  padding: 48px 20px;
+}
+.bienvenida-script {
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(3.4rem, 8vw, 5.2rem); line-height: 1;
+  margin: 0; color: #fff;
+}
+.bienvenida-titulo {
+  font-weight: 800; letter-spacing: .18em;
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  margin: 4px 0 18px; color: #fff;
+}
+.bienvenida-texto {
+  max-width: 640px; margin: 0 auto; font-size: 1.05rem; font-weight: 500;
+  background: rgba(168, 184, 154, .85); color: #fff;
+  padding: 18px 24px; border-radius: 14px;
+}
+.bienvenida-abajo {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;
+  align-items: center; margin-top: 36px;
+}
+.bienvenida-interior {
+  border-radius: var(--radio); width: 100%; height: 260px; object-fit: cover;
+  box-shadow: var(--sombra);
+}
+.menu-teaser {
+  background: var(--salvia); color: #fff; text-align: center;
+  border-radius: var(--radio); padding: 30px 22px; box-shadow: var(--sombra);
+}
+.menu-teaser h3 {
+  font-family: "Fraunces", Georgia, serif; font-weight: 700;
+  font-size: 2.4rem; margin: 0 0 8px; color: #eaf4ff;
+}
+.menu-teaser p { margin: 0 0 18px; font-weight: 500; }
+.bienvenida-oval {
+  border-radius: 50%; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+  box-shadow: var(--sombra);
+}
+
+/* ---------- Recorrido ---------- */
+.recorrido { padding: 64px 0; background: var(--menta); }
+.kicker {
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--verde-oscuro); font-weight: 700; margin: 0 0 8px;
+}
+.seccion-titulo {
+  font-family: "Fraunces", Georgia, serif; font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1; margin: 0 0 24px; color: var(--azul-oscuro);
+}
+.video-marco {
+  border-radius: var(--radio); overflow: hidden;
+  box-shadow: var(--sombra); background: #000;
+}
+.video-marco video { width: 100%; aspect-ratio: 16 / 9; }
+.video-nota { color: #4a5a4a; font-size: .92rem; margin-top: 12px; }
+
+/* ---------- Menú (panel 2 de la maqueta) ---------- */
+.menu { position: relative; padding: 64px 0 72px; overflow: hidden; }
+.menu-fondo { position: absolute; inset: 0; }
+.menu-fondo img { width: 100%; height: 100%; object-fit: cover; opacity: .35; }
+.menu-contenido { position: relative; text-align: center; }
+.menu-pill {
+  display: inline-block; font-family: "Fraunces", Georgia, serif; font-weight: 700;
+  font-size: 1.8rem; letter-spacing: .06em; color: var(--verde);
+  background: var(--menta); border-radius: 999px; padding: 10px 42px; margin: 0 0 8px;
+}
+.menu-intro {
+  font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
+  font-size: .85rem; color: var(--verde-oscuro); margin: 0 0 28px;
+}
+.menu-herramientas {
+  display: flex; flex-wrap: wrap; gap: 14px; text-align: left;
+  align-items: center; justify-content: space-between; margin-bottom: 10px;
+}
+.buscador {
+  display: flex; align-items: center; gap: 8px;
+  background: #fff; border: 1px solid #d8dcc8;
+  border-radius: 999px; padding: 10px 16px; flex: 1; min-width: 240px;
+}
+.buscador input { border: 0; outline: 0; width: 100%; font-size: 1rem; background: transparent; font-family: inherit; }
+.filtros { display: flex; gap: 8px; flex-wrap: wrap; }
+.filtro {
+  border: 1.5px solid var(--verde); background: #fff;
+  color: var(--verde-oscuro); border-radius: 999px; padding: 9px 16px; font-weight: 700;
+}
+.filtro.activo, .filtro:hover { background: var(--verde); color: #fff; }
+.menu-resultado { color: #5a6b52; min-height: 1.4em; margin: 6px 0 18px; text-align: left; }
+
+.menu-columnas {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  text-align: left; margin-bottom: 28px;
+}
+.columna {
+  background: var(--crema-2); border-radius: 20px; padding: 24px 24px 20px;
+  box-shadow: var(--sombra); border-top: 5px solid var(--verde);
+  display: flex; flex-direction: column;
+}
+.columna h3 {
+  font-family: "Fraunces", Georgia, serif; font-weight: 700;
+  color: var(--verde-oscuro); font-size: 1.55rem; margin: 0 0 4px;
+  letter-spacing: .01em;
+}
+.columna h3::after {
+  content: ""; display: block; width: 44px; height: 4px;
+  background: var(--lima); border-radius: 999px; margin-top: 8px;
+}
+.columna ul, .postres-box ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.columna ul { background: transparent; border-radius: 0; padding: 0; }
+.tarjeta {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 2px 10px; align-items: baseline;
+  font-weight: 600; color: var(--verde-oscuro);
+  padding: 13px 0; border-bottom: 1px solid #e3e8d8;
+}
+.tarjeta:last-child { border-bottom: 0; }
+.item-nombre { font-size: 1.02rem; }
+.item-puntos {
+  border-bottom: 2px dotted #b9c8a8; min-width: 18px;
+  transform: translateY(-4px);
+}
+.item-precio {
+  font-weight: 800; font-size: 1.05rem; color: var(--verde-oscuro);
+  font-variant-numeric: tabular-nums;
+}
+.btn-agregar {
+  grid-column: 1 / -1; justify-self: start;
+  background: var(--azul); color: #fff; border: 0;
+  border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: .88rem;
+  margin-top: 4px;
+}
+.btn-agregar:hover { background: var(--azul-oscuro); }
+
+/* Sabores: óvalo verde de la maqueta */
+.sabores {
+  background: var(--verde); color: #fff;
+  border-radius: 50%; padding: 34px 48px; text-align: center;
+  max-width: 640px; margin: 0 auto 20px; box-shadow: var(--sombra);
+}
+.sabores h3 {
+  font-family: "Fraunces", Georgia, serif; font-weight: 700;
+  color: var(--lima); font-size: 1.8rem; margin: 0 0 6px;
+}
+.sabores p { margin: 4px 0; font-weight: 500; }
+.frio-caliente {
+  font-family: "Fraunces", Georgia, serif; font-weight: 700;
+  font-size: clamp(1.5rem, 4vw, 2.1rem); color: var(--azul-oscuro);
+  margin: 22px 0 26px;
+}
+.postres-box {
+  background: var(--crema-2); border-radius: 20px; padding: 22px 26px 18px;
+  max-width: 560px; margin: 0 auto; text-align: left;
+  box-shadow: var(--sombra); border-top: 5px solid var(--verde);
+}
+.postres-box .tarjeta { color: var(--verde-oscuro); }
+.menu-inicio { margin: 28px 0 0; }
+
+/* ---------- Contactanos ---------- */
+.contacto { position: relative; padding: 72px 0; overflow: hidden; }
+.contacto-fondo { position: absolute; inset: 0; }
+.contacto-fondo img { width: 100%; height: 100%; object-fit: cover; }
+.contacto-fondo::after { content: ""; position: absolute; inset: 0; background: rgba(44, 66, 87, .55); }
+.contacto-contenido { position: relative; text-align: center; color: #fff; }
+.contacto-titulo {
+  font-family: "Fraunces", Georgia, serif; font-weight: 700;
+  font-size: clamp(2.2rem, 5vw, 3.2rem); letter-spacing: .04em; margin: 0 0 14px;
+}
+.contacto address {
+  font-style: normal; font-size: 1.3rem; line-height: 1.45; margin-bottom: 10px; font-weight: 500;
+}
+.contacto-tel { font-size: 1.15rem; margin: 0 0 26px; }
+.contacto-tel a { color: var(--lima); font-weight: 700; text-decoration: none; }
+.contacto-botones { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+/* ---------- Redes sociales (panel 3 de la maqueta) ----------
+   Video de fondo en movimiento continuo: el video del recorrido
+   en bucle, sin sonido, con una capa azul oscura encima para
+   que el texto se lea bien. El video no se editó. */
+.redes { position: relative; overflow: hidden; background: var(--azul); color: var(--crema-2); padding: 64px 0 72px; text-align: center; }
+.redes-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: .45;
+}
+.redes::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(rgba(44, 66, 87, .55), rgba(44, 66, 87, .75));
+}
+.redes-grid, .redes .menu-inicio { position: relative; z-index: 1; }
+.redes-grid {
+  display: grid; grid-template-columns: .9fr 1.1fr; gap: 36px; align-items: center; text-align: left;
+}
+.redes-oval {
+  border-radius: 50%; width: 100%; max-width: 380px; aspect-ratio: 4 / 3;
+  object-fit: cover; margin: 0 auto; box-shadow: var(--sombra);
+}
+.redes-contenido h2 {
+  font-family: "Fraunces", Georgia, serif; font-weight: 700;
+  color: var(--lima); font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 0 0 14px;
+}
+.redes-box {
+  background: var(--menta); border-radius: 14px; padding: 22px 26px;
+  display: grid; gap: 14px;
+}
+.redes-box a {
+  color: var(--verde-oscuro); text-decoration: none; font-weight: 700; font-size: 1.15rem;
+  display: flex; align-items: center; gap: 12px;
+}
+.redes-box a:hover { color: var(--azul-oscuro); }
+.redes-icono {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border-radius: 50%; background: #fff;
+  font-weight: 800; font-size: 1.1rem; flex: none;
+}
+
+/* ---------- Footer ---------- */
+.footer { text-align: center; padding: 32px 20px 40px; color: #5a5348; background: var(--crema); }
+.footer-logo { font-family: "Great Vibes", cursive; font-size: 2.2rem; color: var(--verde); margin: 0 0 4px; }
+.footer p { margin: 4px 0; }
+.footer-copy { font-size: .9rem; }
+
+/* ---------- Carrito / pedido ---------- */
+.carrito-fondo {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, .5); z-index: 90;
+}
+.carrito {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 100;
+  width: min(420px, 100vw); background: var(--crema-2);
+  box-shadow: -12px 0 40px rgba(0, 0, 0, .25);
+  padding: 20px; overflow-y: auto;
+}
+.carrito-head { display: flex; justify-content: space-between; align-items: center; }
+.carrito-head h2 { margin: 0; font-family: "Fraunces", Georgia, serif; }
+.btn-cerrar { background: transparent; border: 0; font-size: 1.3rem; }
+.carrito-vacio { color: #6b7a5e; text-align: center; padding: 24px 0; }
+.carrito-lista { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
+.carrito-item {
+  display: grid; grid-template-columns: 1fr auto; gap: 4px 10px;
+  background: #fff; border: 1px solid #d8dcc8; border-radius: 12px; padding: 12px;
+}
+.carrito-item strong { font-size: 1rem; }
+.carrito-item .item-precio { color: #6b7a5e; font-size: .92rem; }
+.cantidad { display: flex; align-items: center; gap: 8px; grid-row: 1 / 3; grid-column: 2; }
+.cantidad button {
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 1.5px solid var(--verde); background: #fff; font-weight: 700;
+}
+.carrito-form label { display: block; font-weight: 600; margin-bottom: 12px; font-size: .95rem; }
+.carrito-form input[type="text"], .carrito-form input[type="time"] {
+  display: block; width: 100%; margin-top: 6px; padding: 11px 12px;
+  border: 1.5px solid #c8d2bd; border-radius: 10px; font-size: 1rem; background: #fff; font-family: inherit;
+}
+.temperatura {
+  border: 1.5px solid #c8d2bd; border-radius: 10px;
+  margin: 0 0 12px; padding: 10px 12px;
+}
+.temperatura legend { font-weight: 600; font-size: .95rem; padding: 0 6px; }
+.temperatura label { display: inline-block; margin: 0 14px 0 0; font-weight: 500; }
+.carrito-total {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 1.15rem; margin: 14px 0;
+}
+.carrito-nota { color: #6b7a5e; font-size: .88rem; text-align: center; }
+.carrito-confirmacion { text-align: center; padding: 20px 0; }
+.confirmacion-check {
+  font-size: 3rem; color: var(--verde); margin: 0;
+  width: 76px; height: 76px; line-height: 76px;
+  border: 3px solid var(--verde); border-radius: 50%; margin: 0 auto 10px;
+}
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  background: var(--azul-oscuro); color: #fff; padding: 12px 20px;
+  border-radius: 999px; z-index: 120; box-shadow: var(--sombra); font-weight: 600;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+  .nav-links {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--azul); flex-direction: column; padding: 14px 20px 18px; gap: 14px;
+  }
+  .nav-links.abierto { display: flex; }
+  .btn-menu-movil { display: block; }
+  .btn-carrito { padding: 8px 12px; }
+  .bienvenida-abajo { grid-template-columns: 1fr; }
+  .bienvenida-oval { max-width: 340px; margin: 0 auto; }
+  .menu-columnas { grid-template-columns: 1fr; }
+  .redes-grid { grid-template-columns: 1fr; text-align: center; }
+  .redes-box a { justify-content: center; }
+  .sabores { border-radius: 24px; padding: 26px 22px; }
+  .bienvenida-hero { min-height: 420px; }
+}

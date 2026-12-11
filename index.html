@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frida Cafe — Bienvenido a Frida Cafe | Garland, TX</title>
+  <meta name="description" content="Frida Cafe en Garland, TX. Expressos, lattes, capuchinos y postres. Pídelos fríos o calientes. Visítanos en 1530 Homestead, Garland, TX 75044. Tel. 469 416 75 55.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Tipografía mejorada, sin cambiar el diseño de la maqueta:
+       - “Bienvenido” script: Great Vibes
+       - Títulos (Menu, Postres, Sabores, Contactanos, Redes sociales): Fraunces
+       - Texto, categorías y precios: Montserrat -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ NAVEGACIÓN ============ -->
+  <header class="nav">
+    <a class="nav-logo" href="#inicio" aria-label="Frida Cafe — Inicio">
+      <span class="nav-logo-script">Frida</span>
+      <span class="nav-logo-cafe">CAFE</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#menu">Menú</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#redes">Redes sociales</a>
+    </nav>
+    <div class="nav-acciones">
+      <button class="btn-carrito" id="btnCarrito" type="button" aria-label="Ver pedido">
+        Pedido <span class="carrito-count" id="carritoCount">0</span>
+      </button>
+      <button class="btn-menu-movil" id="btnMenuMovil" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="inicio">
+
+    <!-- ============ INICIO — como la pantalla 1 de tu maqueta en XD ============
+         La maqueta en XD NO se incluye como imagen en este sitio.
+         Esta pantalla está construida en HTML/CSS con tus fotos
+         originales, en el mismo orden y con los mismos colores:
+         foto de la máquina de espresso arriba, “Bienvenido / A FRIDA
+         CAFE”, el texto en la caja verde, la foto del interior, la
+         caja “Menu” y la foto ovalada de cafés y postres. -->
+    <section class="bienvenida" aria-label="Bienvenido a Frida Cafe">
+      <div class="bienvenida-hero">
+        <img class="bienvenida-hero-foto" src="img/espresso.jpg" alt="Máquina de espresso de Frida Cafe con vapor" loading="eager">
+        <div class="bienvenida-hero-contenido">
+          <p class="bienvenida-script">Bienvenido</p>
+          <h1 class="bienvenida-titulo">A FRIDA CAFE</h1>
+          <p class="bienvenida-texto">En donde encontrarás el verdadero sabor a café, y sus diferentes opciones, brindándote la mejor atención y un lugar para descansar y disfrutar.</p>
+        </div>
+      </div>
+      <div class="contenedor bienvenida-abajo">
+        <img class="bienvenida-interior" src="img/cafe-interior.jpg" alt="Interior de Frida Cafe con mesas junto a la ventana" loading="lazy">
+        <div class="menu-teaser">
+          <h2>Menu</h2>
+          <p>Tenemos una gran variedad de cafés y postres para tu exigente paladar.</p>
+          <a class="btn btn-principal" href="#menu">Ver menú</a>
+        </div>
+        <img class="bienvenida-oval" src="img/postres.jpg" alt="Cafés y postres de Frida Cafe" loading="lazy">
+      </div>
+    </section>
+
+    <!-- ============ RECORRIDO (video original, sin modificar) ============ -->
+    <section class="recorrido" id="recorrido" aria-label="Recorrido por Frida Cafe">
+      <div class="contenedor">
+        <p class="kicker">Recorrido</p>
+        <h2 class="seccion-titulo">Así se vive Frida Cafe</h2>
+        <div class="video-marco">
+          <video controls preload="metadata" poster="img/recorrido-poster.jpg">
+            <source src="video/recorrido.mp4" type="video/mp4">
+            Tu navegador no puede reproducir este video. Puedes verlo en el archivo video/recorrido.mp4.
+          </video>
+        </div>
+        <p class="video-nota">Video del recorrido (40 segundos), tal como lo enviaste, sin editar.</p>
+      </div>
+    </section>
+
+    <!-- ============ MENÚ — como la pantalla 2 de tu maqueta en XD ============ -->
+    <section class="menu" id="menu" aria-label="Menú">
+      <div class="menu-fondo">
+        <img src="img/postres.jpg" alt="" aria-hidden="true" loading="lazy">
+      </div>
+      <div class="contenedor menu-contenido">
+        <p class="menu-pill">MENU</p>
+        <p class="menu-intro">Expressos &middot; Lattes &middot; Capuchinos &middot; Postres</p>
+
+        <div class="menu-herramientas">
+          <label class="buscador">
+            <span aria-hidden="true">🔍</span>
+            <input type="search" id="buscador" placeholder="Buscar: latte, mocha, moffin…" aria-label="Buscar en el menú">
+          </label>
+          <div class="filtros" role="group" aria-label="Filtrar por categoría">
+            <button class="filtro activo" type="button" data-filtro="todos">Todos</button>
+            <button class="filtro" type="button" data-filtro="expressos">Expresso</button>
+            <button class="filtro" type="button" data-filtro="lattes">Lattes</button>
+            <button class="filtro" type="button" data-filtro="capuchinos">Capuchinos</button>
+            <button class="filtro" type="button" data-filtro="postres">Postres</button>
+          </div>
+        </div>
+        <p class="menu-resultado" id="menuResultado" aria-live="polite"></p>
+
+        <!-- Las 3 columnas de la maqueta, con los nombres y precios tal como están escritos en ella -->
+        <div class="menu-columnas" id="menuGrid">
+
+          <article class="columna" data-categoria="expressos">
+            <h3>Expresso</h3>
+            <ul>
+              <li class="tarjeta" data-categoria="expressos" data-nombre="expresso regular" data-precio="40">
+                <span class="item-nombre">Expresso regular</span>
+                <span class="item-puntos" aria-hidden="true"></span>
+                <span class="item-precio">40</span>
+                <button class="btn-agregar" type="button" aria-label="Agregar Expresso regular al pedido">Agregar +</button>
+              </li>
+              <li class="tarjeta" data-categoria="expressos" data-nombre="expresso doble" data-precio="60">
+                <span class="item-nombre">Expresso doble</span>
+                <span class="item-puntos" aria-hidden="true"></span>
+                <span class="item-precio">60</span>
+                <button class="btn-agregar" type="button" aria-label="Agregar Expresso doble al pedido">Agregar +</button>
+              </li>
+            </ul>
+          </article>
+
+          <article class="columna" data-categoria="lattes">
+            <h3>Lattes</h3>
+            <ul>
+              <li class="tarjeta" data-categoria="lattes" data-nombre="latte" data-precio="60">
+                <span class="item-nombre">Latte</span>
+                <span class="item-puntos" aria-hidden="true"></span>
+                <span class="item-precio">60</span>
+                <button class="btn-agregar" type="button" aria-label="Agregar Latte al pedido">Agregar +</button>
+              </li>
+              <li class="tarjeta" data-categoria="lattes" data-nombre="mocha" data-precio="60">
+                <span class="item-nombre">Mocha</span>
+                <span class="item-puntos" aria-hidden="true"></span>
+                <span class="item-precio">60</span>
+                <button class="btn-agregar" type="button" aria-label="Agregar Mocha al pedido">Agregar +</button>
+              </li>
+              <li class="tarjeta" data-categoria="lattes" data-nombre="matcha" data-precio="60">
+                <span class="item-nombre">Matcha</span>
+                <span class="item-puntos" aria-hidden="true"></span>
+                <span class="item-precio">60</span>
+                <button class="btn-agregar" type="button" aria-label="Agregar Matcha al pedido">Agregar +</button>
+              </li>
+              <li class="tarjeta" data-categoria="lattes" data-nombre="chai" data-precio="60">
+                <span class="item-nombre">Chai</span>
+                <span class="item-puntos" aria-hidden="true"></span>
+                <span class="item-precio">60</span>
+                <button class="btn-agregar" type="button" aria-label="Agregar Chai al pedido">Agregar +</button>
+              </li>
+            </ul>
+          </article>
+
+          <article class="columna" data-categoria="capuchinos">
+            <h3>Capuchinos</h3>
+            <ul>
+              <li class="tarjeta" data-categoria="capuchinos" data-nombre="capuchino" data-precio="60">
+                <span class="item-nombre">Capuchino</span>
+                <span class="item-puntos" aria-hidden="true"></span>
+                <span class="item-precio">60</span>
+                <button class="btn-agregar" type="button" aria-label="Agregar Capuchino al pedido">Agregar +</button>
+              </li>
+            </ul>
+          </article>
+
+        </div>
+
+        <!-- Sabores, como en la maqueta -->
+        <aside class="sabores" aria-label="Sabores y sustitutos de leche">
+          <h3>Sabores</h3>
+          <p>Vainilla, caramelo, avellana, cookie butter, lavanda</p>
+          <p><strong>Sustituto de leche $5</strong><br>
+          Avena, Almendra, Deslactosada</p>
+        </aside>
+
+        <p class="frio-caliente">Pídelos fríos o calientes</p>
+
+        <!-- Postres, como en la maqueta -->
+        <p class="menu-pill">POSTRES</p>
+        <div class="postres-box">
+          <ul>
+            <li class="tarjeta" data-categoria="postres" data-nombre="moffin" data-precio="30">
+              <span class="item-nombre">Moffin</span>
+                <span class="item-puntos" aria-hidden="true"></span>
+                <span class="item-precio">30</span>
+              <button class="btn-agregar" type="button" aria-label="Agregar Moffin al pedido">Agregar +</button>
+            </li>
+            <li class="tarjeta" data-categoria="postres" data-nombre="croissant" data-precio="30">
+              <span class="item-nombre">Croissant</span>
+                <span class="item-puntos" aria-hidden="true"></span>
+                <span class="item-precio">30</span>
+              <button class="btn-agregar" type="button" aria-label="Agregar Croissant al pedido">Agregar +</button>
+            </li>
+            <li class="tarjeta" data-categoria="postres" data-nombre="donnas" data-precio="30">
+              <span class="item-nombre">Donnas</span>
+                <span class="item-puntos" aria-hidden="true"></span>
+                <span class="item-precio">30</span>
+              <button class="btn-agregar" type="button" aria-label="Agregar Donnas al pedido">Agregar +</button>
+            </li>
+          </ul>
+        </div>
+        <p class="menu-inicio"><a class="btn btn-inicio" href="#inicio">Inicio</a></p>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTANOS — parte de abajo de la pantalla 1 de la maqueta ============ -->
+    <section class="contacto" id="contacto" aria-label="Contáctanos">
+      <div class="contacto-fondo">
+        <img src="img/cafe-taza-sol.png" alt="" aria-hidden="true" loading="lazy">
+      </div>
+      <div class="contenedor contacto-contenido">
+        <h2 class="contacto-titulo">Contactanos</h2>
+        <address>
+          1530 Homestead<br>
+          Garland, TX 75044
+        </address>
+        <p class="contacto-tel">Teléfono: <a href="tel:+14694167555">469 416 75 55</a></p>
+        <div class="contacto-botones">
+          <a class="btn btn-principal" href="https://www.google.com/maps/search/?api=1&query=1530+Homestead+Garland+TX+75044" target="_blank" rel="noopener">Abrir en Google Maps ↗</a>
+          <a class="btn btn-inicio" href="#inicio">Inicio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REDES SOCIALES — como la pantalla 3 de tu maqueta en XD ============ -->
+    <section class="redes" id="redes" aria-label="Redes sociales">
+      <!-- Video de fondo en movimiento continuo (en bucle, sin sonido),
+           como en la mesa de trabajo de Redes sociales de tu maqueta.
+           Es el mismo video del recorrido, sin editar. -->
+      <video class="redes-video" autoplay muted loop playsinline preload="metadata" poster="img/letrero-coffee.jpg" aria-hidden="true" tabindex="-1">
+        <source src="video/recorrido.mp4" type="video/mp4">
+      </video>
+      <div class="contenedor redes-grid">
+        <img class="redes-oval" src="img/letrero-coffee.jpg" alt="Letrero de Coffee en la calle, frente a Frida Cafe" loading="lazy">
+        <div class="redes-contenido">
+          <h2>Redes sociales</h2>
+          <div class="redes-box">
+            <a href="https://www.instagram.com/fridacafe" target="_blank" rel="noopener">
+              <span class="redes-icono" aria-hidden="true">📷</span> fridacafe
+            </a>
+            <a href="https://www.facebook.com/fridacafe" target="_blank" rel="noopener">
+              <span class="redes-icono" aria-hidden="true">f</span> fridacafe
+            </a>
+          </div>
+        </div>
+      </div>
+      <p class="menu-inicio"><a class="btn btn-inicio" href="#inicio">Inicio</a></p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p class="footer-logo">Frida Cafe</p>
+    <p>1530 Homestead, Garland, TX 75044 · Tel. 469 416 75 55</p>
+    <p>Instagram y Facebook: fridacafe</p>
+    <p class="footer-copy">© 2026 Frida Cafe — Bienvenido a Frida Cafe.</p>
+  </footer>
+
+  <!-- ============ PEDIDO (CARRITO) ============ -->
+  <div class="carrito-fondo" id="carritoFondo" hidden></div>
+  <aside class="carrito" id="carrito" aria-label="Tu pedido" hidden>
+    <div class="carrito-head">
+      <h2>Tu pedido</h2>
+      <button class="btn-cerrar" id="btnCerrarCarrito" type="button" aria-label="Cerrar pedido">✕</button>
+    </div>
+    <p class="carrito-vacio" id="carritoVacio">Tu pedido está vacío.<br>Agrégale algo rico del menú.</p>
+    <ul class="carrito-lista" id="carritoLista"></ul>
+    <form class="carrito-form" id="formPedido">
+      <label>
+        Nombre para el pedido
+        <input type="text" id="nombrePedido" placeholder="Ej. Ana" required>
+      </label>
+      <fieldset class="temperatura">
+        <legend>¿Frío o caliente?</legend>
+        <label><input type="radio" name="temperatura" value="Caliente" checked> Caliente</label>
+        <label><input type="radio" name="temperatura" value="Frío"> Frío</label>
+      </fieldset>
+      <label>
+        ¿Para recoger a qué hora?
+        <input type="time" id="horaPedido" value="09:00" required>
+      </label>
+      <div class="carrito-total">
+        <span>Total</span>
+        <strong id="carritoTotal">$0</strong>
+      </div>
+      <button class="btn btn-principal btn-block" type="submit">Confirmar pedido</button>
+      <p class="carrito-nota">Pedido para recoger en tienda. Sin pago en línea.</p>
+    </form>
+    <div class="carrito-confirmacion" id="carritoConfirmacion" hidden>
+      <p class="confirmacion-check">✓</p>
+      <h3>¡Pedido confirmado!</h3>
+      <p id="confirmacionTexto"></p>
+      <button class="btn btn-secundario btn-block" id="btnNuevoPedido" type="button">Hacer otro pedido</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
